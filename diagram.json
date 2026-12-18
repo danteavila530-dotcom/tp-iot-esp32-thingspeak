@@ -1,0 +1,71 @@
+{
+  "version": 1,
+  "author": "TP IoT - ESP32 + ThingSpeak",
+  "editor": "wokwi",
+  "parts": [
+    { "type": "board-esp32-devkit-c-v4", "id": "esp", "top": 0, "left": 0, "attrs": {} },
+    {
+      "type": "wokwi-dht22",
+      "id": "dht1",
+      "top": -124.5,
+      "left": -149.4,
+      "attrs": { "temperature": "24", "humidity": "55" }
+    },
+    {
+      "type": "wokwi-photoresistor-sensor",
+      "id": "ldr1",
+      "top": 166.4,
+      "left": -296.8,
+      "attrs": {}
+    },
+    { "type": "wokwi-resistor", "id": "rRojo", "top": 71.15, "left": 115, "attrs": { "value": "220" } },
+    {
+      "type": "wokwi-led",
+      "id": "ledRojo",
+      "top": 34.8,
+      "left": 200,
+      "attrs": { "color": "red", "flip": "1", "label": "Alerta" }
+    },
+    { "type": "wokwi-resistor", "id": "rAzul", "top": 99.95, "left": 115, "attrs": { "value": "220" } },
+    {
+      "type": "wokwi-led",
+      "id": "ledAzul",
+      "top": 63.6,
+      "left": 270,
+      "attrs": { "color": "blue", "flip": "1", "label": "Humedad" }
+    },
+    { "type": "wokwi-resistor", "id": "rAmarillo", "top": 138.35, "left": 115, "attrs": { "value": "220" } },
+    {
+      "type": "wokwi-led",
+      "id": "ledAmarillo",
+      "top": 102,
+      "left": 340,
+      "attrs": { "color": "yellow", "flip": "1", "label": "Temperatura" }
+    }
+  ],
+  "connections": [
+    [ "esp:TX", "$serialMonitor:RX", "", [] ],
+    [ "esp:RX", "$serialMonitor:TX", "", [] ],
+
+    [ "dht1:VCC", "esp:3V3", "red", [ "v0" ] ],
+    [ "dht1:GND", "esp:GND.1", "black", [ "v0" ] ],
+    [ "dht1:SDA", "esp:13", "green", [ "v0" ] ],
+
+    [ "ldr1:VCC", "esp:3V3", "red", [ "h0" ] ],
+    [ "ldr1:GND", "esp:GND.1", "black", [ "h0" ] ],
+    [ "ldr1:AO", "esp:34", "orange", [ "h0" ] ],
+
+    [ "esp:21", "rRojo:1", "red", [ "h0" ] ],
+    [ "rRojo:2", "ledRojo:A", "red", [ "h0" ] ],
+    [ "ledRojo:C", "esp:GND.2", "black", [ "h12", "v-48", "*" ] ],
+
+    [ "esp:18", "rAzul:1", "blue", [ "h0" ] ],
+    [ "rAzul:2", "ledAzul:A", "blue", [ "h0" ] ],
+    [ "ledAzul:C", "esp:GND.2", "black", [ "h12", "v-77", "*" ] ],
+
+    [ "esp:4", "rAmarillo:1", "yellow", [ "h0" ] ],
+    [ "rAmarillo:2", "ledAmarillo:A", "yellow", [ "h0" ] ],
+    [ "ledAmarillo:C", "esp:GND.2", "black", [ "h12", "v-115", "*" ] ]
+  ],
+  "dependencies": {}
+}
