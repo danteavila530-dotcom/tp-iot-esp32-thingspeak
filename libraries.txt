@@ -1,0 +1,2 @@
+# Bibliotecas del proyecto (Wokwi las instala automáticamente)
+DHT sensor library for ESPx
