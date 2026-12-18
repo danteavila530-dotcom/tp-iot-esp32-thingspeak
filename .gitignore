@@ -1,0 +1,14 @@
+# Credenciales privadas (WiFi y API Key de ThingSpeak)
+secrets.h
+.env
+
+# Compilación (PlatformIO / Arduino / extensión Wokwi para VS Code)
+.pio/
+build/
+*.bin
+*.elf
+
+# Archivos del sistema y del editor
+.DS_Store
+Thumbs.db
+.vscode/
